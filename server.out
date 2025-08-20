@@ -1,0 +1,399 @@
+
+> raze-mail-backend@1.0.0 start
+> node src/server.js
+
+📧 Email configuration: {
+  host: 'smtp.gmail.com',
+  port: 587,
+  user: 'cirkle.live.tickets@gmail.com',
+  hasPassword: true
+}
+(node:24208) [MONGOOSE] Warning: Duplicate schema index on {"batchId":1} found. This is often due to declaring an index using both "index: true" and "schema.index()". Please remove the duplicate index definition.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:24208) [MONGOOSE] Warning: Duplicate schema index on {"eventId":1} found. This is often due to declaring an index using both "index: true" and "schema.index()". Please remove the duplicate index definition.
+(node:24208) [MONGODB DRIVER] Warning: useNewUrlParser is a deprecated option: useNewUrlParser has no effect since Node.js Driver version 4.0.0 and will be removed in the next major version
+(node:24208) [MONGODB DRIVER] Warning: useUnifiedTopology is a deprecated option: useUnifiedTopology has no effect since Node.js Driver version 4.0.0 and will be removed in the next major version
+📦 MongoDB Connected: ac-dos0unw-shard-00-01.n2l0r9x.mongodb.net
+🚀 Server running on port 3000
+📊 Health check: http://localhost:3000/health
+🌍 Environment: development
+📦 MongoDB connected successfully
+Normalized headers: [ 'name', 'email', 'phonenumber', 'ticketcategory', 'quantity' ]
+Header map: {
+  name: 'Name',
+  email: 'Email',
+  phonenumber: 'Phone Number',
+  ticketcategory: 'Ticket Category',
+  quantity: 'Quantity'
+}
+Processed row data: {
+  name: 'Anmol Nagpal',
+  email: 'anmol.nagpal.business@gmail.com',
+  phoneNumber: '9999999999',
+  ticketCategory: 'Stag Pass Both Days',
+  quantity: 1
+}
+Error creating/updating event: Error: Event validation failed: eventDate: Cast to date failed for value "Invalid Date" (type Date) at path "eventDate", eventLocation: Event location is required
+    at ValidationError.inspect (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/error/validation.js:52:26)
+    at formatValue (node:internal/util/inspect:877:19)
+    at inspect (node:internal/util/inspect:404:10)
+    at formatWithOptionsInternal (node:internal/util/inspect:2402:40)
+    at formatWithOptions (node:internal/util/inspect:2264:10)
+    at console.value (node:internal/console/constructor:345:14)
+    at console.error (node:internal/console/constructor:412:61)
+    at createOrUpdateEvent (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/src/routes/tickets.js:42:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async /Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/src/routes/tickets.js:73:21 {
+  errors: {
+    eventDate: CastError: Cast to date failed for value "Invalid Date" (type Date) at path "eventDate"
+        at SchemaDate.cast (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/schema/date.js:377:11)
+        at SchemaType.applySetters (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/schemaType.js:1258:12)
+        at model.$set (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/document.js:1438:22)
+        at model.$set (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/document.js:1132:16)
+        at model.Document (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/document.js:178:12)
+        at model.Model (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/model.js:127:12)
+        at new model (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/model.js:4837:15)
+        at createOrUpdateEvent (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/src/routes/tickets.js:23:15)
+        at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        at async /Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/src/routes/tickets.js:73:21 {
+      stringValue: '"Invalid Date"',
+      messageFormat: undefined,
+      kind: 'date',
+      value: Invalid Date,
+      path: 'eventDate',
+      reason: AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+      
+        assert.ok(!isNaN(value.valueOf()))
+      
+          at castDate (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/cast/date.js:13:12)
+          at SchemaDate.cast (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/schema/date.js:375:12)
+          at SchemaType.applySetters (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/schemaType.js:1258:12)
+          at model.$set (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/document.js:1438:22)
+          at model.$set (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/document.js:1132:16)
+          at model.Document (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/document.js:178:12)
+          at model.Model (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/model.js:127:12)
+          at new model (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/model.js:4837:15)
+          at createOrUpdateEvent (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/src/routes/tickets.js:23:15)
+          at process.processTicksAndRejections (node:internal/process/task_queues:105:5) {
+        generatedMessage: true,
+        code: 'ERR_ASSERTION',
+        actual: false,
+        expected: true,
+        operator: '=='
+      },
+      valueType: 'Date'
+    },
+    eventLocation: ValidatorError: Event location is required
+        at validate (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/schemaType.js:1407:13)
+        at SchemaType.doValidate (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/schemaType.js:1391:7)
+        at /Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/document.js:3111:18
+        at process.processTicksAndRejections (node:internal/process/task_queues:85:11) {
+      properties: [Object],
+      kind: 'required',
+      path: 'eventLocation',
+      value: undefined,
+      reason: undefined,
+      [Symbol(mongoose#validatorError)]: true
+    }
+  },
+  _message: 'Event validation failed'
+}
+📧 Auto-generating QR codes and sending emails for batch: BATCH_1754689326904_MO9557
+📧 Processing ticket: BK1754689327026PH30RH for Anmol Nagpal
+📧 Email sent successfully to: anmol.nagpal.business@gmail.com
+📋 Message ID: <99e6a3e1-7891-30be-b894-d0892afe5ec1@gmail.com>
+📋 Booking ID: BK1754689327026PH30RH
+🎫 Event: Shadi ( Cirkle )
+📁 QR Code saved at: /Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/uploads/qr-codes/ticket_BK1754689327026PH30RH_1754689327094.png
+✅ Email sent successfully to: anmol.nagpal.business@gmail.com
+::1 - - [08/Aug/2025:21:42:11 +0000] "POST /api/tickets/upload HTTP/1.1" 201 576 "-" "curl/8.7.1"
+::1 - - [08/Aug/2025:21:45:10 +0000] "GET /health HTTP/1.1" 200 84 "-" "curl/8.7.1"
+Normalized headers: [ 'name', 'email', 'phonenumber', 'ticketcategory', 'quantity' ]
+Header map: {
+  name: 'Name',
+  email: 'Email',
+  phonenumber: 'Phone Number',
+  ticketcategory: 'Ticket Category',
+  quantity: 'Quantity'
+}
+Processed row data: {
+  name: 'Sumit Rathod and Arpitesh Shrivastava',
+  email: 'rsumit31@gmail.com',
+  phoneNumber: '9974966088',
+  ticketCategory: 'Stag Pass Both Days',
+  quantity: 2
+}
+Error creating/updating event: Error: Event validation failed: eventDate: Cast to date failed for value "Invalid Date" (type Date) at path "eventDate", eventLocation: Event location is required
+    at ValidationError.inspect (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/error/validation.js:52:26)
+    at formatValue (node:internal/util/inspect:877:19)
+    at inspect (node:internal/util/inspect:404:10)
+    at formatWithOptionsInternal (node:internal/util/inspect:2402:40)
+    at formatWithOptions (node:internal/util/inspect:2264:10)
+    at console.value (node:internal/console/constructor:345:14)
+    at console.error (node:internal/console/constructor:412:61)
+    at createOrUpdateEvent (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/src/routes/tickets.js:42:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async /Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/src/routes/tickets.js:73:21 {
+  errors: {
+    eventDate: CastError: Cast to date failed for value "Invalid Date" (type Date) at path "eventDate"
+        at SchemaDate.cast (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/schema/date.js:377:11)
+        at SchemaType.applySetters (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/schemaType.js:1258:12)
+        at model.$set (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/document.js:1438:22)
+        at model.$set (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/document.js:1132:16)
+        at model.Document (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/document.js:178:12)
+        at model.Model (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/model.js:127:12)
+        at new model (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/model.js:4837:15)
+        at createOrUpdateEvent (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/src/routes/tickets.js:23:15)
+        at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        at async /Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/src/routes/tickets.js:73:21 {
+      stringValue: '"Invalid Date"',
+      messageFormat: undefined,
+      kind: 'date',
+      value: Invalid Date,
+      path: 'eventDate',
+      reason: AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+      
+        assert.ok(!isNaN(value.valueOf()))
+      
+          at castDate (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/cast/date.js:13:12)
+          at SchemaDate.cast (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/schema/date.js:375:12)
+          at SchemaType.applySetters (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/schemaType.js:1258:12)
+          at model.$set (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/document.js:1438:22)
+          at model.$set (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/document.js:1132:16)
+          at model.Document (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/document.js:178:12)
+          at model.Model (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/model.js:127:12)
+          at new model (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/model.js:4837:15)
+          at createOrUpdateEvent (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/src/routes/tickets.js:23:15)
+          at process.processTicksAndRejections (node:internal/process/task_queues:105:5) {
+        generatedMessage: true,
+        code: 'ERR_ASSERTION',
+        actual: false,
+        expected: true,
+        operator: '=='
+      },
+      valueType: 'Date'
+    },
+    eventLocation: ValidatorError: Event location is required
+        at validate (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/schemaType.js:1407:13)
+        at SchemaType.doValidate (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/schemaType.js:1391:7)
+        at /Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/document.js:3111:18
+        at process.processTicksAndRejections (node:internal/process/task_queues:85:11) {
+      properties: [Object],
+      kind: 'required',
+      path: 'eventLocation',
+      value: undefined,
+      reason: undefined,
+      [Symbol(mongoose#validatorError)]: true
+    }
+  },
+  _message: 'Event validation failed'
+}
+📧 Auto-generating QR codes and sending emails for batch: BATCH_1754689540490_J2V39G
+📧 Processing ticket: BK1754689540542KLN0GP for Sumit Rathod and Arpitesh Shrivastava
+📧 Email sent successfully to: rsumit31@gmail.com
+📋 Message ID: <b0b819e8-f482-544e-a914-551fa3ee0671@gmail.com>
+📋 Booking ID: BK1754689540542KLN0GP
+🎫 Event: Fake Shadi
+📁 QR Code saved at: /Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/uploads/qr-codes/ticket_BK1754689540542KLN0GP_1754689540622.png
+✅ Email sent successfully to: rsumit31@gmail.com
+::1 - - [08/Aug/2025:21:45:45 +0000] "POST /api/tickets/upload HTTP/1.1" 201 582 "-" "curl/8.7.1"
+::1 - - [08/Aug/2025:21:48:24 +0000] "GET /health HTTP/1.1" 200 84 "-" "curl/8.7.1"
+Normalized headers: [ 'name', 'email', 'phonenumber', 'ticketcategory', 'quantity' ]
+Header map: {
+  name: 'Name',
+  email: 'Email',
+  phonenumber: 'Phone Number',
+  ticketcategory: 'Ticket Category',
+  quantity: 'Quantity'
+}
+Processed row data: {
+  name: 'Kritika raj',
+  email: 'kritika1354012@gmail.com',
+  phoneNumber: '8826236484',
+  ticketCategory: 'Single girl pass ,only day 2',
+  quantity: 1
+}
+Error creating/updating event: Error: Event validation failed: eventDate: Cast to date failed for value "Invalid Date" (type Date) at path "eventDate", eventLocation: Event location is required
+    at ValidationError.inspect (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/error/validation.js:52:26)
+    at formatValue (node:internal/util/inspect:877:19)
+    at inspect (node:internal/util/inspect:404:10)
+    at formatWithOptionsInternal (node:internal/util/inspect:2402:40)
+    at formatWithOptions (node:internal/util/inspect:2264:10)
+    at console.value (node:internal/console/constructor:345:14)
+    at console.error (node:internal/console/constructor:412:61)
+    at createOrUpdateEvent (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/src/routes/tickets.js:42:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async /Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/src/routes/tickets.js:73:21 {
+  errors: {
+    eventDate: CastError: Cast to date failed for value "Invalid Date" (type Date) at path "eventDate"
+        at SchemaDate.cast (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/schema/date.js:377:11)
+        at SchemaType.applySetters (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/schemaType.js:1258:12)
+        at model.$set (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/document.js:1438:22)
+        at model.$set (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/document.js:1132:16)
+        at model.Document (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/document.js:178:12)
+        at model.Model (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/model.js:127:12)
+        at new model (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/model.js:4837:15)
+        at createOrUpdateEvent (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/src/routes/tickets.js:23:15)
+        at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        at async /Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/src/routes/tickets.js:73:21 {
+      stringValue: '"Invalid Date"',
+      messageFormat: undefined,
+      kind: 'date',
+      value: Invalid Date,
+      path: 'eventDate',
+      reason: AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+      
+        assert.ok(!isNaN(value.valueOf()))
+      
+          at castDate (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/cast/date.js:13:12)
+          at SchemaDate.cast (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/schema/date.js:375:12)
+          at SchemaType.applySetters (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/schemaType.js:1258:12)
+          at model.$set (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/document.js:1438:22)
+          at model.$set (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/document.js:1132:16)
+          at model.Document (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/document.js:178:12)
+          at model.Model (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/model.js:127:12)
+          at new model (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/model.js:4837:15)
+          at createOrUpdateEvent (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/src/routes/tickets.js:23:15)
+          at process.processTicksAndRejections (node:internal/process/task_queues:105:5) {
+        generatedMessage: true,
+        code: 'ERR_ASSERTION',
+        actual: false,
+        expected: true,
+        operator: '=='
+      },
+      valueType: 'Date'
+    },
+    eventLocation: ValidatorError: Event location is required
+        at validate (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/schemaType.js:1407:13)
+        at SchemaType.doValidate (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/schemaType.js:1391:7)
+        at /Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/document.js:3111:18
+        at process.processTicksAndRejections (node:internal/process/task_queues:85:11) {
+      properties: [Object],
+      kind: 'required',
+      path: 'eventLocation',
+      value: undefined,
+      reason: undefined,
+      [Symbol(mongoose#validatorError)]: true
+    }
+  },
+  _message: 'Event validation failed'
+}
+📧 Auto-generating QR codes and sending emails for batch: BATCH_1754689750834_XPUL19
+📧 Processing ticket: BK1754689750894JZVHS5 for Kritika raj
+📧 Email sent successfully to: kritika1354012@gmail.com
+📋 Message ID: <e14c0330-6ef3-d7b9-bb99-8d39bfaadbd8@gmail.com>
+📋 Booking ID: BK1754689750894JZVHS5
+🎫 Event: The Fake shaadi
+📁 QR Code saved at: /Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/uploads/qr-codes/ticket_BK1754689750894JZVHS5_1754689751072.png
+✅ Email sent successfully to: kritika1354012@gmail.com
+::1 - - [08/Aug/2025:21:49:15 +0000] "POST /api/tickets/upload HTTP/1.1" 201 576 "-" "curl/8.7.1"
+::1 - - [08/Aug/2025:21:52:06 +0000] "GET /health HTTP/1.1" 200 84 "-" "curl/8.7.1"
+Normalized headers: [ 'name', 'email', 'phonenumber', 'ticketcategory', 'quantity' ]
+Header map: {
+  name: 'Name',
+  email: 'Email',
+  phonenumber: 'Phone Number',
+  ticketcategory: 'Ticket Category',
+  quantity: 'Quantity'
+}
+Processed row data: {
+  name: 'Aditya prabhakar',
+  email: 'adityap.srm@gmail.com',
+  phoneNumber: '9540225040',
+  ticketCategory: 'Stag entey 2 people for both days without food',
+  quantity: 2
+}
+Error creating/updating event: Error: Event validation failed: eventDate: Cast to date failed for value "Invalid Date" (type Date) at path "eventDate", eventLocation: Event location is required
+    at ValidationError.inspect (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/error/validation.js:52:26)
+    at formatValue (node:internal/util/inspect:877:19)
+    at inspect (node:internal/util/inspect:404:10)
+    at formatWithOptionsInternal (node:internal/util/inspect:2402:40)
+    at formatWithOptions (node:internal/util/inspect:2264:10)
+    at console.value (node:internal/console/constructor:345:14)
+    at console.error (node:internal/console/constructor:412:61)
+    at createOrUpdateEvent (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/src/routes/tickets.js:42:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async /Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/src/routes/tickets.js:73:21 {
+  errors: {
+    eventDate: CastError: Cast to date failed for value "Invalid Date" (type Date) at path "eventDate"
+        at SchemaDate.cast (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/schema/date.js:377:11)
+        at SchemaType.applySetters (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/schemaType.js:1258:12)
+        at model.$set (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/document.js:1438:22)
+        at model.$set (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/document.js:1132:16)
+        at model.Document (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/document.js:178:12)
+        at model.Model (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/model.js:127:12)
+        at new model (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/model.js:4837:15)
+        at createOrUpdateEvent (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/src/routes/tickets.js:23:15)
+        at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        at async /Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/src/routes/tickets.js:73:21 {
+      stringValue: '"Invalid Date"',
+      messageFormat: undefined,
+      kind: 'date',
+      value: Invalid Date,
+      path: 'eventDate',
+      reason: AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+      
+        assert.ok(!isNaN(value.valueOf()))
+      
+          at castDate (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/cast/date.js:13:12)
+          at SchemaDate.cast (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/schema/date.js:375:12)
+          at SchemaType.applySetters (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/schemaType.js:1258:12)
+          at model.$set (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/document.js:1438:22)
+          at model.$set (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/document.js:1132:16)
+          at model.Document (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/document.js:178:12)
+          at model.Model (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/model.js:127:12)
+          at new model (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/model.js:4837:15)
+          at createOrUpdateEvent (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/src/routes/tickets.js:23:15)
+          at process.processTicksAndRejections (node:internal/process/task_queues:105:5) {
+        generatedMessage: true,
+        code: 'ERR_ASSERTION',
+        actual: false,
+        expected: true,
+        operator: '=='
+      },
+      valueType: 'Date'
+    },
+    eventLocation: ValidatorError: Event location is required
+        at validate (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/schemaType.js:1407:13)
+        at SchemaType.doValidate (/Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/schemaType.js:1391:7)
+        at /Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/node_modules/mongoose/lib/document.js:3111:18
+        at process.processTicksAndRejections (node:internal/process/task_queues:85:11) {
+      properties: [Object],
+      kind: 'required',
+      path: 'eventLocation',
+      value: undefined,
+      reason: undefined,
+      [Symbol(mongoose#validatorError)]: true
+    }
+  },
+  _message: 'Event validation failed'
+}
+📧 Auto-generating QR codes and sending emails for batch: BATCH_1754689953054_RY2THF
+📧 Processing ticket: BK175468995348459OLBD for Aditya prabhakar
+📧 Email sent successfully to: adityap.srm@gmail.com
+📋 Message ID: <ef19d4f2-708a-942d-4b14-54a80b0bfed4@gmail.com>
+📋 Booking ID: BK175468995348459OLBD
+🎫 Event: Fake shadi major dhyanchand stadium
+📁 QR Code saved at: /Users/ayushonmac/Desktop/ayushOnMac/raze-mail/backend/uploads/qr-codes/ticket_BK175468995348459OLBD_1754689954178.png
+✅ Email sent successfully to: adityap.srm@gmail.com
+::1 - - [08/Aug/2025:21:52:39 +0000] "POST /api/tickets/upload HTTP/1.1" 201 616 "-" "curl/8.7.1"
+MongoDB disconnected
+MongoDB disconnected
+MongoDB disconnected
+MongoDB disconnected
+MongoDB disconnected
+MongoDB disconnected
+MongoDB disconnected
+MongoDB disconnected
+MongoDB disconnected
+MongoDB disconnected
+MongoDB disconnected
+MongoDB disconnected
+MongoDB disconnected
+MongoDB disconnected
+MongoDB disconnected
+MongoDB disconnected
+::1 - - [11/Aug/2025:09:31:48 +0000] "GET /api/status HTTP/1.1" 404 62 "-" "curl/8.7.1"
+::1 - - [11/Aug/2025:09:31:55 +0000] "GET /api/status HTTP/1.1" 404 62 "-" "curl/8.7.1"
+::1 - - [11/Aug/2025:09:32:14 +0000] "GET /api/status HTTP/1.1" 404 62 "-" "curl/8.7.1"
+::1 - - [11/Aug/2025:09:32:36 +0000] "GET /api/status HTTP/1.1" 404 62 "-" "curl/8.7.1"
